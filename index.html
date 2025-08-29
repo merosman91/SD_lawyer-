@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق المحامي السوداني</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      direction: rtl;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #34495e;
+      padding: 10px;
+    }
+    nav button {
+      margin: 0 5px;
+      padding: 10px 15px;
+      border: none;
+      background: #1abc9c;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    nav button:hover {
+      background: #16a085;
+    }
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 25%;
+      background: #ecf0f1;
+      padding: 15px;
+      border-left: 2px solid #bdc3c7;
+      min-height: 90vh;
+    }
+    .sidebar h3 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar li {
+      padding: 10px;
+      margin: 5px 0;
+      background: #bdc3c7;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .sidebar li:hover {
+      background: #95a5a6;
+    }
+    .content {
+      width: 75%;
+      padding: 20px;
+      background: #fff;
+      min-height: 90vh;
+    }
+    .content h2 {
+      color: #2c3e50;
+    }
+    .contract-box {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fdfdfd;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <header>📜 تطبيق المحامي السوداني</header>  <nav>
+    <button onclick="showSection('models')">النماذج</button>
+    <button onclick="showSection('memos')">المذكرات</button>
+    <button onclick="showSection('laws')">القوانين</button>
+  </nav>  <div class="container">
+    <div class="sidebar">
+      <h3>النماذج</h3>
+      <ul>
+        <li onclick="openModel('contract-sale')">📑 عقد بيع</li>
+        <li onclick="openModel('contract-rent')">📑 عقد إيجار</li>
+      </ul>
+    </div><div class="content" id="content">
+  <h2>مرحباً بك 👋</h2>
+  <p>اختر من القائمة الجانبية للاطلاع على النماذج، المذكرات أو القوانين.</p>
+</div>
+
+  </div>  <script>
+    function showSection(section) {
+      let content = document.getElementById("content");
+      if(section === 'models'){
+        content.innerHTML = `<h2>قسم النماذج</h2><p>اختر النموذج من القائمة الجانبية.</p>`;
+      } else if(section === 'memos'){
+        content.innerHTML = `<h2>قسم المذكرات</h2><p>هنا يتم عرض المذكرات القانونية.</p>`;
+      } else if(section === 'laws'){
+        content.innerHTML = `<h2>قسم القوانين</h2><p>هنا ستجد القوانين السودانية مرتبة حسب الفئات.</p>`;
+      }
+    }
+
+    function openModel(model) {
+      let content = document.getElementById("content");
+      if(model === 'contract-sale'){
+        content.innerHTML = `
+          <h2>نموذج عقد بيع</h2>
+          <div class='contract-box'>
+            <p><strong>عقد بيع</strong></p>
+            <p>تم في يوم .......... الموافق ..../..../.....م هذا العقد بين كل من:</p>
+            <p>الطرف الأول: السيد/ ................................................. (بائع)</p>
+            <p>الطرف الثاني: السيد/ ................................................. (مشتري)</p>
+            <p>وقد تم الاتفاق على ما يلي:</p>
+            <ol>
+              <li>باع الطرف الأول للطرف الثاني العقار/المنقول الموضح تفاصيله أدناه.</li>
+              <li>تم هذا البيع بمبلغ وقدره (.........................) جنيهاً سودانياً.</li>
+              <li>يلتزم الطرف الأول بتسليم المبيع خالياً من أي نزاع أو دين.</li>
+              <li>يلتزم الطرف الثاني بسداد كامل الثمن في موعد أقصاه ..../..../.....م</li>
+            </ol>
+            <p>حرر هذا العقد من نسختين بيد كل طرف نسخة للعمل بموجبها.</p>
+            <br>
+            <p>توقيع البائع: .................... | توقيع المشتري: ....................</p>
+          </div>
+        `;
+      } else if(model === 'contract-rent'){
+        content.innerHTML = `
+          <h2>نموذج عقد إيجار</h2>
+          <div class='contract-box'>
+            <p><strong>عقد إيجار</strong></p>
+            <p>تم الاتفاق بين المؤجر (.....................) والمستأجر (.....................).</p>
+            <p>بشأن إيجار العقار الكائن بـ (...................................)</p>
+            <p>مدة الإيجار: .............. من تاريخ ..../..../..... إلى ..../..../.....</p>
+            <p>الأجرة الشهرية: (.........................) جنيهاً سودانياً.</p>
+            <br>
+            <p>توقيع المؤجر: .................... | توقيع المستأجر: ....................</p>
+          </div>
+        `;
+      }
+    }
+  </script></body>
+  </html>
